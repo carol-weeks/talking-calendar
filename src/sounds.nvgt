@@ -1,0 +1,28 @@
+// Talking Calendar sounds, and a small helper for keys.
+
+sound@[] g_shots;
+
+// Plays a sound once. vol: 0 is full, lower numbers (like -10) are softer.
+sound@ sfx(const string&in name, float pan = 0, float pitch = 100, float vol = 0) {
+	for (int i = int(g_shots.length()) - 1; i >= 0; i--) {
+		if (!g_shots[i].playing) {
+			g_shots[i].close();
+			g_shots.remove_at(i);
+		}
+	}
+	sound s;
+	if (!s.load("sounds/" + name + ".wav")) return s;
+	s.pan = pan;
+	s.pitch = pitch;
+	s.volume = vol;
+	s.play();
+	g_shots.insert_last(s);
+	return s;
+}
+
+// Lets go of keys held from the last screen, so they do not act twice.
+void clear_keys() {
+	wait(20);
+	touch_release_simulated_keys();
+	g_click_ready = false;
+}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Talking Calendar
+GenericName=Talking Calendar and Reminders
+Comment=A talking calendar and reminders that can merge your Google Calendar
+Exec=talking-calendar
+Icon=x-office-calendar
+Terminal=false
+Categories=Office;Calendar;Utility;
+Keywords=calendar;reminders;google calendar;agenda;appointments;accessible;screen reader;
